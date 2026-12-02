@@ -11,10 +11,12 @@ GHOSTTY_OUT="$HOME/.config/ghostty/theme.conf"
 TMUX_OUT="$HOME/.config/tmux/theme.conf"
 NVIM_OUT="$HOME/.config/nvim/lua/config/theme.lua"
 BATTERY_TMUX="$HOME/.tmux/plugins/tmux-battery/battery.tmux"
+REX_OUT="${XDG_CACHE_HOME:-$HOME/.cache}/theme/rex"
+GHOSTTY_THEME_DIRS="$HOME/.config/ghostty/themes /Applications/Ghostty.app/Contents/Resources/ghostty/themes"
 
 usage() {
 	cat <<'EOF'
-theme -- switch Ghostty + tmux + Neovim to a single theme, live.
+theme -- switch Ghostty + tmux + Neovim + Rex to a single theme, live.
 
   theme                    pick from all themes (arrow keys, live preview)
   theme <family>           pick a flavour within a family, e.g. `theme gruvbox`
@@ -186,7 +188,25 @@ EOF
 	done
 	[ "$nvim_n" -eq 0 ] || applied="$applied nvim($nvim_n)"
 
+	rex_apply "$name" && applied="$applied rex"
+
 	APPLIED=$applied
+}
+
+rex_apply() {
+	command -v rex >/dev/null 2>&1 || return 1
+	src=""
+	for d in $GHOSTTY_THEME_DIRS; do
+		[ -r "$d/$GHOSTTY_THEME" ] && { src="$d/$GHOSTTY_THEME"; break; }
+	done
+	[ -n "$src" ] || return 1
+	mkdir -p "$REX_OUT"
+	{
+		cat "$src"
+		[ -z "$GHOSTTY_BG" ] || printf '\nbackground = %s\n' "$GHOSTTY_BG"
+	} > "$REX_OUT/$1"
+	rex do client.theme.import path="$REX_OUT/$1" >/dev/null 2>&1 || return 1
+	rex do client.appearance.switch_mode mode="$APPEARANCE" >/dev/null 2>&1
 }
 
 report() {
