@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal macOS configuration for Neovim, Ghostty, tmux, WezTerm, AeroSpace and JankyBorders, plus a `theme` command that switches Ghostty, tmux and Neovim to the same colour scheme in one step.
+Personal macOS configuration for Neovim, Ghostty, tmux, Rex, WezTerm, AeroSpace and JankyBorders, plus a `theme` command that switches Ghostty, tmux and Neovim to the same colour scheme in one step.
 
 This repo is the source of truth: `install.sh` symlinks each config into `$HOME`, so any change made locally is already a change in the repo. Commit and push.
 
@@ -12,6 +12,7 @@ This repo is the source of truth: `install.sh` symlinks each config into `$HOME`
 | `ghostty/` | `~/.config/ghostty` | Ghostty terminal config and custom jellybeans themes |
 | `tmux/` | `~/.config/tmux` | tmux theme output and local plugins |
 | `tmux/.tmux.conf` | `~/.tmux.conf` | Main tmux config |
+| `rex/` | `~/.config/rex` | Rex terminal keybindings (`init.lua`) |
 | `theme/` | `~/.config/theme` | Theme definitions and templates used by the `theme` command |
 | `theme/bin/theme` | `~/.local/bin/theme` | The `theme` command |
 | `aerospace/.aerospace.toml` | `~/.aerospace.toml` | [AeroSpace](https://github.com/nikitabobko/AeroSpace) tiling window manager config |
