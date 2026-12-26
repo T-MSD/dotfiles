@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://gh-dash.dev/schema.json
+prSections:
+  - title: My PRs
+    filters: is:open author:@me
+  - title: Review requested
+    filters: is:open draft:false user-review-requested:@me
+  - title: Reviewed
+    filters: is:open reviewed-by:@me -author:@me -user-review-requested:@me
+
+defaults:
+  view: prs
+  prsLimit: 50
+  refetchIntervalMinutes: 10
+
+keybindings:
+  prs:
+    - key: O
+      name: review in tuicr
+      command: rex split -b "$REX_BLOCK" --split=right -- tuicr pr https://github.com/{{.RepoName}}/pull/{{.PrNumber}} > /dev/null

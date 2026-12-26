@@ -13,6 +13,7 @@ This repo is the source of truth: `install.sh` symlinks each config into `$HOME`
 | `tmux/` | `~/.config/tmux` | tmux theme output and local plugins |
 | `tmux/.tmux.conf` | `~/.tmux.conf` | Main tmux config |
 | `rex/` | `~/.config/rex` | Rex terminal keybindings (`init.lua`) |
+| `gh-dash/` | `~/.config/gh-dash` | [gh-dash](https://github.com/dlvhdr/gh-dash) PR dashboard config |
 | `theme/` | `~/.config/theme` | Theme definitions and templates used by the `theme` command |
 | `theme/bin/theme` | `~/.local/bin/theme` | The `theme` command |
 | `aerospace/.aerospace.toml` | `~/.aerospace.toml` | [AeroSpace](https://github.com/nikitabobko/AeroSpace) tiling window manager config |
@@ -29,6 +30,10 @@ brew install neovim tmux fzf ripgrep fd
 brew install --cask ghostty font-fira-code-nerd-font
 brew install --cask nikitabobko/tap/aerospace
 brew install FelixKratz/formulae/borders
+
+# PR dashboard and terminal code review
+brew install gh tuicr
+gh extension install dlvhdr/gh-dash
 
 # tmux plugin manager
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm

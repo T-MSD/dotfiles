@@ -13,6 +13,7 @@ LINKS=(
   "borders:.config/borders"
   "tmux:.config/tmux"
   "rex:.config/rex"
+  "gh-dash:.config/gh-dash"
   "tmux/.tmux.conf:.tmux.conf"
   "theme:.config/theme"
   "theme/bin/theme:.local/bin/theme"
