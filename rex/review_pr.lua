@@ -86,7 +86,7 @@ rex.action{
     local name = "Review PR #" .. number
     local _, err = rex.session.new_window{
       window_label = name,
-      layout = rex.layout.horizontal(0.5,
+      layout = rex.layout.horizontal(1 / 3,
         rex.layout.block{
           flavor = TERM .. ".shell",
           options = {
