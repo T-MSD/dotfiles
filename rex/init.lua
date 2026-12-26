@@ -21,3 +21,5 @@ rex.bind("repeat/k", "pane.resize", { amount = 5, direction = "up" })
 rex.bind("repeat/l", "pane.resize", { amount = 5, direction = "right" })
 rex.bind("repeat/h", "pane.resize", { amount = 5, direction = "left" })
 rex.bind("repeat/m", "pane.zoom")
+
+require("review_pr")
