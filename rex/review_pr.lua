@@ -1,6 +1,6 @@
 -- Adds "Review PR…" to the command palette: pick or type a PR of the repo the
 -- focused pane is in, and it opens a tab there with Pi running the
--- my-code-review skill on it.
+-- my-code-review skill on it, next to the PR in tuicr.
 
 local GH = "/opt/homebrew/bin/gh"
 local TERM = "com.superlogical.terminal"
@@ -59,7 +59,7 @@ end
 rex.action{
   name = "review_pr",
   title = "Review PR…",
-  description = "Open a tab with Pi reviewing a pull request of the current repo",
+  description = "Open a tab with Pi reviewing a pull request of the current repo, next to it in tuicr",
   keywords = "github pull request code review pi",
   args = { pr = "string?" },
   run = function(ctx, args)
@@ -86,14 +86,22 @@ rex.action{
     local name = "Review PR #" .. number
     local _, err = rex.session.new_window{
       window_label = name,
-      layout = rex.layout.block{
-        flavor = TERM .. ".shell",
-        options = {
-          cwd = dir,
-          interactive = true,
-          command = { "pi", "--name", name, "/skill:my-code-review " .. number },
+      layout = rex.layout.horizontal(0.5,
+        rex.layout.block{
+          flavor = TERM .. ".shell",
+          options = {
+            cwd = dir,
+            interactive = true,
+            command = { "pi", "--name", name, "/skill:my-code-review " .. number },
+          },
         },
-      },
+        rex.layout.block{
+          flavor = TERM .. ".shell",
+          options = {
+            cwd = dir,
+            command = { "tuicr", "pr", "https://github.com/" .. repo .. "/pull/" .. number },
+          },
+        }),
     }
     if err ~= nil then error(err, 0) end
   end,
