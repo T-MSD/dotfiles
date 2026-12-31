@@ -23,3 +23,4 @@ rex.bind("repeat/h", "pane.resize", { amount = 5, direction = "left" })
 rex.bind("repeat/m", "pane.zoom")
 
 require("review_pr")
+require("find_pr")
